@@ -1,10 +1,7 @@
-# jkit — a Jenkins CLI for developers
+# jkit, a Jenkins CLI for developers
 
-`jkit` is `gh` for Jenkins. Trigger builds, tail logs, inspect stages, and lint
-`Jenkinsfile`s from your terminal — fast, scriptable, zero-config.
-
-This is **not** a Jenkins admin tool. It's a developer productivity tool
-that thinks in workflows, not endpoints.
+Use `jkit` to trigger builds, follow logs, inspect stages and lint
+`Jenkinsfile`s from the terminal. It covers day-to-day work with pipelines.
 
 ```bash
 jkit run my-app --wait --log     # trigger, wait, stream log
@@ -34,7 +31,7 @@ jkit api /api/json               # raw authenticated API request, like gh api
 
 This fork (`0.10.1-ext.4`) is the backend of [jx](https://github.com/nurimamedov/jenkins-control),
 a wrapper that gives agents and scripts a stable JSON protocol for Jenkins. It keeps
-upstream behaviour and adds safety and evidence features that wrapper relies on:
+upstream behaviour and changes how it handles credentials, reads, and job updates:
 
 - strict same-origin authentication, private credential files and masked secrets in output;
 - correct test filtering and build comparison (`diff` fails instead of returning an empty result);
@@ -86,7 +83,7 @@ jkit auth prune                                              # dry run: list red
 Credentials are stored in `~/.config/jkit/config.yml`. Multiple hosts are
 supported via `--alias`.
 
-## Zero-config job detection
+## How commands find a job
 
 Commands like `run`, `status`, `log`, and `open` resolve the job from:
 
@@ -100,7 +97,7 @@ job: team/backend/my-service
 host: https://jenkins.example.com  # optional
 ```
 
-Then `jkit run`, `jkit status`, `jkit log -f` Just Work.
+In that directory, run `jkit run`, `jkit status` or `jkit log -f` without passing the job name.
 
 ## Documentation
 
