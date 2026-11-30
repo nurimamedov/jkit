@@ -1,13 +1,11 @@
-# Design Notes — `jkit`: A Developer-First Jenkins CLI
+# jkit design notes
 
-> Architectural and design context for `jkit`. For user docs see [README.md](../README.md)
-> and [docs/quickstart.md](quickstart.md). For contributor onboarding see [CONTRIBUTING.md](../CONTRIBUTING.md).
+For installation and usage, see the [README](../README.md) and [quickstart](quickstart.md).
+For development setup, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-## Project Vision
-
-`jkit` is a command-line interface for Jenkins, inspired by GitHub's `gh` CLI. Where `gh` transformed GitHub from a browser-first experience into a terminal-native workflow, `jkit` does the same for Jenkins. The core insight is that developers interact with Jenkins in predictable, repetitive patterns — checking build status, reading logs, triggering builds, approving inputs — and all of these should be fast, scriptable, and zero-config from the terminal.
-
-This is NOT an admin tool. This is NOT a wrapper around the Jenkins REST API. This is a developer productivity tool that thinks in workflows, not endpoints.
+`jkit` is a Jenkins command-line client modeled on GitHub's `gh` CLI. Developers
+can check build status, read logs, start builds, and approve pipeline input from
+the terminal or a script.
 
 ---
 
