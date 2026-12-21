@@ -27,7 +27,7 @@ func TestAbortExactReceipt(t *testing.T) {
 					if mode == "wrong-job" {
 						name = "other"
 					}
-					fmt.Fprintf(w, `{"fullName":%q}`, name)
+					_, _ = fmt.Fprintf(w, `{"fullName":%q}`, name)
 				case "/jenkins/job/team/job/demo/42/api/json":
 					n := 42
 					if mode == "wrong-build" {
@@ -38,15 +38,15 @@ func TestAbortExactReceipt(t *testing.T) {
 						buildURL = host + "/job/other/42/"
 					}
 					if mode == "missing-building" {
-						fmt.Fprintf(w, `{"number":42,"url":%q}`, buildURL)
+						_, _ = fmt.Fprintf(w, `{"number":42,"url":%q}`, buildURL)
 						return
 					}
 
 					if mode == "no-terminal" {
-						fmt.Fprintf(w, `{"number":42,"building":false,"url":%q}`, buildURL)
+						_, _ = fmt.Fprintf(w, `{"number":42,"building":false,"url":%q}`, buildURL)
 						return
 					}
-					fmt.Fprintf(w, `{"number":%d,"building":%v,"url":%q,"result":"SUCCESS"}`, n, mode != "completed", buildURL)
+					_, _ = fmt.Fprintf(w, `{"number":%d,"building":%v,"url":%q,"result":"SUCCESS"}`, n, mode != "completed", buildURL)
 				case "/jenkins/crumbIssuer/api/json":
 					w.WriteHeader(404)
 				case "/jenkins/job/team/job/demo/42/stop":
@@ -69,7 +69,7 @@ func TestAbortExactReceipt(t *testing.T) {
 					case "lost":
 						conn, _, err := w.(http.Hijacker).Hijack()
 						require.NoError(t, err)
-						conn.Close()
+						_ = conn.Close()
 					default:
 						w.WriteHeader(200)
 					}
@@ -124,39 +124,39 @@ func TestCopyJobExactOnce(t *testing.T) {
 				switch r.URL.Path {
 				case "/jenkins/job/team/job/source/api/json":
 					if mode == "source-identity" {
-						io.WriteString(w, `{"fullName":"other"}`)
+						_, _ = io.WriteString(w, `{"fullName":"other"}`)
 					} else {
-						io.WriteString(w, `{"fullName":"team/source"}`)
+						_, _ = io.WriteString(w, `{"fullName":"team/source"}`)
 					}
 				case "/jenkins/job/team/job/source/config.xml":
-					w.Write(data)
+					_, _ = w.Write(data)
 				case "/jenkins/job/target/api/json":
-					io.WriteString(w, `{"fullName":"target"}`)
+					_, _ = io.WriteString(w, `{"fullName":"target"}`)
 				case "/jenkins/job/target/job/dest/api/json":
 					if posts == 0 && mode != "existing" {
 						w.WriteHeader(404)
 						return
 					}
 					if mode == "destination-identity" {
-						io.WriteString(w, `{"fullName":"wrong"}`)
+						_, _ = io.WriteString(w, `{"fullName":"wrong"}`)
 					} else {
-						io.WriteString(w, `{"fullName":"target/dest"}`)
+						_, _ = io.WriteString(w, `{"fullName":"target/dest"}`)
 					}
 				case "/jenkins/job/target/job/dest/config.xml":
 					if mode == "reserialized" {
-						io.WriteString(w, `<project><description>private-fixture &amp; exact</description></project>`)
+						_, _ = io.WriteString(w, `<project><description>private-fixture &amp; exact</description></project>`)
 						return
 					}
 					if mode == "readback" {
-						io.WriteString(w, `<project/>`)
+						_, _ = io.WriteString(w, `<project/>`)
 						return
 					}
 					if mode == "readback-error" {
 						w.WriteHeader(500)
-						io.WriteString(w, "private-secret")
+						_, _ = io.WriteString(w, "private-secret")
 						return
 					}
-					w.Write(data)
+					_, _ = w.Write(data)
 				case "/jenkins/crumbIssuer/api/json":
 					w.WriteHeader(404)
 				case "/jenkins/job/target/createItem":
@@ -178,7 +178,7 @@ func TestCopyJobExactOnce(t *testing.T) {
 					case "lost":
 						conn, _, err := w.(http.Hijacker).Hijack()
 						require.NoError(t, err)
-						conn.Close()
+						_ = conn.Close()
 					default:
 						w.WriteHeader(200)
 					}

@@ -29,7 +29,7 @@ func (c *Client) controlRead(ctx context.Context, path string) ([]byte, int, err
 	if err != nil {
 		return nil, 0, controlError("control read failed")
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return nil, resp.StatusCode, controlError("control read did not return HTTP 200")
 	}

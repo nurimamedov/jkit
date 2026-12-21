@@ -86,7 +86,7 @@ func TestUpgradeRecursiveExportRejectsParentSymlink(t *testing.T) {
 	require.NoError(t, os.Symlink(outside, filepath.Join(dir, "child")))
 	root, err := os.OpenRoot(dir)
 	require.NoError(t, err)
-	defer root.Close()
+	defer func() { _ = root.Close() }()
 	e := configExport{root: root}
 	require.Error(t, e.save("child/nested", []byte("secret XML")))
 	entries, err := os.ReadDir(outside)

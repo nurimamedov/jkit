@@ -59,7 +59,7 @@ func openCredentials(root *os.Root) (*os.File, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer dir.Close()
+	defer func() { _ = dir.Close() }()
 	// Root.OpenFile resolves contained symlinks even with O_NOFOLLOW. Use openat
 	// against its directory descriptor to reject the link atomically instead.
 	// NONBLOCK avoids hanging if the file was replaced with a FIFO.
@@ -87,12 +87,12 @@ func readCredentials(dir string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer root.Close()
+	defer func() { _ = root.Close() }()
 	f, err := openCredentials(root)
 	if err != nil {
 		return nil, err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	return io.ReadAll(f)
 }
 
@@ -104,7 +104,7 @@ func writeCredentials(dir string, data []byte) error {
 	if err != nil {
 		return err
 	}
-	defer root.Close()
+	defer func() { _ = root.Close() }()
 	if err := checkExistingCredentials(root); err != nil {
 		return err
 	}
@@ -117,8 +117,8 @@ func writeStoreFile(root *os.Root, target string, data []byte) error {
 	if err != nil {
 		return fmt.Errorf("creating temporary config: %w", err)
 	}
-	defer root.Remove(name)
-	defer f.Close()
+	defer func() { _ = root.Remove(name) }()
+	defer func() { _ = f.Close() }()
 	if _, err := f.Write(data); err != nil {
 		return fmt.Errorf("writing config: %w", err)
 	}
@@ -153,7 +153,7 @@ func replaceCredentialsWithBackup(dir string, expected, data []byte) error {
 	if err != nil {
 		return err
 	}
-	defer root.Close()
+	defer func() { _ = root.Close() }()
 	f, err := openCredentials(root)
 	if err != nil {
 		return err

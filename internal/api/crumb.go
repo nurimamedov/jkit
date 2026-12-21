@@ -39,10 +39,6 @@ func (ci *crumbIssuer) ensureCrumbContext(ctx context.Context) (*crumbInfo, erro
 	return ci.fetchCrumbContext(ctx)
 }
 
-func (ci *crumbIssuer) fetchCrumb() (*crumbInfo, error) {
-	return ci.fetchCrumbContext(context.Background())
-}
-
 func (ci *crumbIssuer) fetchCrumbContext(ctx context.Context) (*crumbInfo, error) {
 	u := ci.client.host + "/crumbIssuer/api/json"
 	req, err := http.NewRequestWithContext(ctx, "GET", u, nil)

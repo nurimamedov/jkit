@@ -118,7 +118,7 @@ func (c *Client) OpenArtifactFile(ctx context.Context, jobPath string, number in
 	switch resp.StatusCode {
 	case 301, 302, 303, 307, 308:
 		dest, locationErr := resp.Location()
-		resp.Body.Close()
+		_ = resp.Body.Close()
 		// Some Jenkins installations redirect artifact downloads to a dedicated static host.
 		// Only that HTTPS host, named in JKIT_ARTIFACT_STATIC_HOST, may serve the file.
 		static := httpOrigin{"https", os.Getenv("JKIT_ARTIFACT_STATIC_HOST"), 443}
@@ -145,11 +145,11 @@ func (c *Client) OpenArtifactFile(ctx context.Context, jobPath string, number in
 		}
 	}
 	if resp.StatusCode != http.StatusOK {
-		resp.Body.Close()
+		_ = resp.Body.Close()
 		return nil, fmt.Errorf("artifact download returned HTTP %d", resp.StatusCode)
 	}
 	if resp.ContentLength > MaxArtifactFileBytes {
-		resp.Body.Close()
+		_ = resp.Body.Close()
 		return nil, &http.MaxBytesError{Limit: MaxArtifactFileBytes}
 	}
 	return http.MaxBytesReader(nil, resp.Body, MaxArtifactFileBytes), nil

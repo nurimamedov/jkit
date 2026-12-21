@@ -91,7 +91,7 @@ func TestChunkedArtifactReadStopsAtLimit(t *testing.T) {
 	})
 	body, err := client.OpenArtifactFile(context.Background(), "demo", 7, "x")
 	require.NoError(t, err)
-	defer body.Close()
+	defer func() { _ = body.Close() }()
 	n, err := io.Copy(io.Discard, body)
 	var sizeError *http.MaxBytesError
 	require.ErrorAs(t, err, &sizeError)

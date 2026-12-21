@@ -16,7 +16,7 @@ func SaveArtifact(path string, body io.Reader) (int64, error) {
 	if err != nil {
 		return 0, fmt.Errorf("opening output directory: %w", err)
 	}
-	defer root.Close()
+	defer func() { _ = root.Close() }()
 	return SaveArtifactAt(root, filepath.Base(path), body)
 }
 
@@ -33,8 +33,8 @@ func SaveArtifactAt(root *os.Root, name string, body io.Reader) (int64, error) {
 	if err != nil {
 		return 0, fmt.Errorf("creating temporary artifact: %w", err)
 	}
-	defer root.Remove(tmp)
-	defer f.Close()
+	defer func() { _ = root.Remove(tmp) }()
+	defer func() { _ = f.Close() }()
 	n, err := io.Copy(f, body)
 	if err != nil {
 		return 0, fmt.Errorf("writing artifact: %w", err)

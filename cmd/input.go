@@ -93,9 +93,6 @@ func listInputs(cmd *cobra.Command, jobPath string, buildNum int, state *jenkins
 		for i, in := range state.Pending {
 			pending[i] = maskInputDefaults(in)
 		}
-		if pending == nil {
-			pending = []jenkins.PendingInput{}
-		}
 		return f.Output(pending, nil)
 	}
 	if len(state.Pending) == 0 {

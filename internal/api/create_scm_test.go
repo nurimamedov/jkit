@@ -34,13 +34,13 @@ func TestCreateSCMJobUsesConfiguredRepository(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/job/TEAM/api/json":
-			io.WriteString(w, `{"fullName":"TEAM","_class":"com.cloudbees.hudson.plugins.folder.Folder"}`)
+			_, _ = io.WriteString(w, `{"fullName":"TEAM","_class":"com.cloudbees.hudson.plugins.folder.Folder"}`)
 		case "/job/TEAM/job/new/api/json":
 			if created == nil {
 				w.WriteHeader(404)
 				return
 			}
-			io.WriteString(w, `{"fullName":"TEAM/new"}`)
+			_, _ = io.WriteString(w, `{"fullName":"TEAM/new"}`)
 		case "/crumbIssuer/api/json":
 			w.WriteHeader(404)
 		case "/job/TEAM/createItem":
@@ -48,7 +48,7 @@ func TestCreateSCMJobUsesConfiguredRepository(t *testing.T) {
 			created, _ = io.ReadAll(r.Body)
 			w.WriteHeader(200)
 		case "/job/TEAM/job/new/config.xml":
-			w.Write(created)
+			_, _ = w.Write(created)
 		default:
 			t.Errorf("unexpected request %s", r.URL.Path)
 			w.WriteHeader(500)

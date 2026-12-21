@@ -20,9 +20,9 @@ func TestAbortJSONCommand(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/job/demo/api/json":
-			io.WriteString(w, `{"fullName":"demo"}`)
+			_, _ = io.WriteString(w, `{"fullName":"demo"}`)
 		case "/job/demo/42/api/json":
-			fmt.Fprintf(w, `{"number":42,"building":true,"url":%q}`, host+"/job/demo/42/")
+			_, _ = fmt.Fprintf(w, `{"number":42,"building":true,"url":%q}`, host+"/job/demo/42/")
 		case "/crumbIssuer/api/json":
 			w.WriteHeader(404)
 		case "/job/demo/42/stop":
@@ -68,14 +68,14 @@ func TestCopyJobJSONCommand(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/job/source/api/json":
-			io.WriteString(w, `{"fullName":"source"}`)
+			_, _ = io.WriteString(w, `{"fullName":"source"}`)
 		case "/job/source/config.xml", "/job/dest/config.xml":
-			w.Write(data)
+			_, _ = w.Write(data)
 		case "/job/dest/api/json":
 			if posts == 0 {
 				w.WriteHeader(404)
 			} else {
-				io.WriteString(w, `{"fullName":"dest"}`)
+				_, _ = io.WriteString(w, `{"fullName":"dest"}`)
 			}
 		case "/crumbIssuer/api/json":
 			w.WriteHeader(404)
@@ -104,7 +104,7 @@ func TestJobConfigDigestCommand(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		reads++
 		assert.Equal(t, "/job/source/config.xml", r.URL.Path)
-		w.Write(data)
+		_, _ = w.Write(data)
 	}))
 	defer srv.Close()
 	setupTestConfig(t, srv.URL)

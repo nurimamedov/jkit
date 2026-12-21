@@ -72,7 +72,7 @@ func TestArtifactRemainsInOpenedDirectoryAfterParentRename(t *testing.T) {
 func TestArtifactFailureToRenamePreservesDestination(t *testing.T) {
 	dir := t.TempDir()
 	require.NoError(t, os.Chmod(dir, 0700))
-	defer os.Chmod(dir, 0700)
+	defer func() { _ = os.Chmod(dir, 0700) }()
 	path := filepath.Join(dir, "report")
 	require.NoError(t, os.WriteFile(path, []byte("preserve"), 0600))
 	body := artifactReaderFunc(func(p []byte) (int, error) {
