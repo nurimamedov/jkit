@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 0.10.1-ext.5 — 2026-12-21
+
+- Added guarded administration, credential lifecycle, job configuration and drift checks, pipeline controls, controller diagnostics, filtered archives and HTML evidence.
+- Added bounded RE2 console streaming with redaction before matching.
+
 ## 0.10.1-ext.4 — 2026-11-20
 
 - Added `job-config create-scm` for registering a single Pipeline from SCM, with a verified configuration receipt. Folders, repositories and credentials come from `JKIT_SCM_ROOTS`.

@@ -80,6 +80,9 @@ func slicesEqual(a, b []string) bool {
 // holds: import paths and MIME types have no leading slash, and an error
 // message that happens to start with a verb and contain a slash has spaces.
 func looksLikeRoute(s string) bool {
+	if s == "/>" { // XML empty-element terminator
+		return false
+	}
 	if !strings.Contains(s, "/") || strings.ContainsAny(s, " \t\n") {
 		return false
 	}

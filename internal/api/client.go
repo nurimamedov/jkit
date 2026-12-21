@@ -131,6 +131,15 @@ func WithTimeout(d time.Duration) ClientOption {
 	}
 }
 
+// WithNoRedirects keeps every HTTP request at its exact selected endpoint.
+func WithNoRedirects() ClientOption {
+	return func(c *Client) {
+		c.httpClient.CheckRedirect = func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		}
+	}
+}
+
 // WithVerbose enables HTTP request/response logging to stderr.
 func WithVerbose() ClientOption {
 	return func(c *Client) {

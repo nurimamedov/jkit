@@ -137,6 +137,42 @@ func (c *Client) DenyInput(jobPath string, number int, in PendingInput) error
 Important Jenkins REST API patterns to implement:
 
 ```
+# Guarded administration. Login redirects are rejected, never followed.
+GET /login
+# Credentials plugin. XML is processed privately. DELETE removes a single ID.
+GET /credentials/store/system/api/json
+GET /job/{path}/credentials/store/folder/api/json
+GET /credentials/store/{store}/domain/{domain}/api/json
+GET /credentials/store/{store}/domain/{domain}/credential/{id}/api/json
+GET /credentials/store/{store}/domain/{domain}/credential/{id}/config.xml
+POST /credentials/store/{store}/domain/{domain}/createCredentials
+POST /credentials/store/{store}/domain/{domain}/credential/{id}/config.xml
+DELETE /credentials/store/{store}/domain/{domain}/credential/{id}/config.xml
+# Core and CloudBees Folder relocation, followed by visible identity checks.
+POST /job/{path}/confirmRename
+POST /job/{path}/move/move
+POST /job/{path}/doDelete
+GET /job/{path}/computation/consoleText
+# Workflow CPS and Pipeline Model Definition. Scheduling and completion are distinct.
+POST /job/{path}/{number}/replay/rebuild
+POST /job/{path}/{number}/replay/run
+POST /job/{path}/{number}/restart/restartPipeline
+# Core controller and node management.
+POST /cancelQuietDown
+POST /quietDown
+POST /computer/{node}/toggleOffline
+POST /computer/{node}/changeOfflineCause
+POST /computer/{node}/launchSlaveAgent
+# Script Security, Role Strategy, Update Center. No script approvals or arbitrary uploads.
+GET /scriptApproval/
+GET /role-strategy/strategy/getAllRoles
+GET /role-strategy/strategy/getRole
+GET /pluginManager/api/json
+GET /updateCenter/api/json
+POST /pluginManager/install
+# Folder Libraries uses the ordinary folder config.xml endpoint with this XML selector
+# /properties/org.jenkinsci.plugins.workflow.libs.FolderLibraries/libraries/org.jenkinsci.plugins.workflow.libs.LibraryConfiguration
+
 # Job info (JSON API — append /api/json to any Jenkins URL)
 GET /job/{path}/api/json?tree=name,url,color,lastBuild[number,result,timestamp]
 

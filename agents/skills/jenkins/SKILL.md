@@ -519,3 +519,9 @@ Do not repeat a copy after an uncertain response; recover with
 `jkit job-config digest DEST --json` and compare the approved normalized digest.
 `jkit job-config get DEST --stdout` returns sensitive raw XML. These commands
 require task-specific authorization and never authorize subsequent builds.
+
+Use `jkit admin DOMAIN ACTION --json` for the guarded operations in
+[administration](../../../docs/administration.md). Never pass secrets on the
+command line. Review the plan and get explicit approval before applying.
+After a lost response read the local receipt with the original key.
+Use `jkit console JOB BUILD --json --follow` for bounded JSONL log streaming.
