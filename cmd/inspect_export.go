@@ -68,7 +68,7 @@ func exportJobConfigs(client *api.Client, jobPath, dir string, warn io.Writer) e
 	if err != nil {
 		return err
 	}
-	defer root.Close()
+	defer func() { _ = root.Close() }()
 	opened, err := root.Stat(".")
 	if err != nil {
 		return err
@@ -183,7 +183,7 @@ func (e *configExport) save(dir string, raw []byte) error {
 		if err != nil {
 			return err
 		}
-		defer next.Close()
+		defer func() { _ = next.Close() }()
 		opened, err := next.Stat(".")
 		if err != nil {
 			return err

@@ -108,7 +108,7 @@ func (c *Client) CreateSCMJob(ctx context.Context, job, branch, script string) (
 	if err != nil {
 		return nil, controlError("creation acknowledgement unavailable")
 	}
-	resp.Body.Close()
+	_ = resp.Body.Close()
 	if resp.StatusCode >= 400 && resp.StatusCode < 500 {
 		receipt.State = "creation_rejected"
 		return receipt, nil

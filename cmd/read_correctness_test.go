@@ -62,9 +62,10 @@ func TestReadFiltersEveryFormat(t *testing.T) {
 			}
 			readFixture(t, map[int]*jenkins.TestReport{42: testReport(cases...)}, nil, nil)
 			args := []string{"test", "demo", "42", "--failed"}
-			if mode == "json" {
+			switch mode {
+			case "json":
 				args = append(args, "--json")
-			} else if mode == "template" {
+			case "template":
 				args = append(args, "--format", "{{range .Suites}}{{range .Cases}}{{.Name}} {{end}}{{end}}")
 			}
 			out, err := executeCmd(t, args...)

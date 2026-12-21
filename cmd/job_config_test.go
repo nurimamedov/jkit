@@ -22,7 +22,7 @@ func executeJobConfig(t *testing.T, input []byte, args ...string) (string, error
 	t.Helper()
 	file, err := os.CreateTemp(t.TempDir(), "input")
 	require.NoError(t, err)
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 	_, err = file.Write(input)
 	require.NoError(t, err)
 	_, err = file.Seek(0, 0)
@@ -122,8 +122,8 @@ func TestJobConfigCommandStalledStdinIsBounded(t *testing.T) {
 	setupTestConfig(t, srv.URL)
 	reader, writer, err := os.Pipe()
 	require.NoError(t, err)
-	defer reader.Close()
-	defer writer.Close()
+	defer func() { _ = reader.Close() }()
+	defer func() { _ = writer.Close() }()
 	previous := os.Stdin
 	os.Stdin = reader
 	defer func() { os.Stdin = previous }()

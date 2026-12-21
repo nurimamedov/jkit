@@ -29,7 +29,9 @@ jkit api /api/json               # raw authenticated API request, like gh api
 
 ## What this fork adds
 
-This fork (`0.10.1-ext.4`) is the backend of [jx](https://github.com/nurimamedov/jenkins-control),
+See [guarded administration](docs/administration.md) for credentials, job configuration, controller operations and recovery. [Console streaming](docs/admin-console.md) supports a bounded follow mode and RE2 filtering.
+
+This fork (`0.10.1-ext.5`) is the backend of [jx](https://github.com/nurimamedov/jenkins-control),
 a wrapper that gives agents and scripts a stable JSON protocol for Jenkins. It keeps
 upstream behaviour and changes how it handles credentials, reads, and job updates:
 
@@ -45,7 +47,7 @@ Two settings are read from the environment:
 | Variable | Purpose |
 | --- | --- |
 | `JKIT_ARTIFACT_STATIC_HOST` | HTTPS host that Jenkins may redirect artifact downloads to; the redirected request carries no credentials. Without it such redirects are refused. |
-| `JKIT_SCM_ROOTS` | JSON map from a top-level Jenkins folder to its CI repository and credential ID, used by `job-config create-scm`, e.g. `{"TEAM":{"url":"https://git.example.com/team/ci.git","credentials":"team-ci"}}`. |
+| `JKIT_SCM_ROOTS` | JSON map from a top-level Jenkins folder to its CI repository and credential ID, used by `job-config create-scm` and `admin jobs create-multibranch`, e.g. `{"TEAM":{"url":"https://git.example.com/team/ci.git","credentials":"team-ci"}}`. |
 
 Build notes: [docs/patch-build.md](docs/patch-build.md). Agents start with
 [AGENTS.md](AGENTS.md) and [agent integration](agents/README.md).

@@ -68,9 +68,10 @@ func TestParameterSecurityDiffEveryFormat(t *testing.T) {
 		t.Run(mode, func(t *testing.T) {
 			parameterSecurityFixture(t)
 			args := []string{"diff", "demo", "41", "42"}
-			if mode == "json" {
+			switch mode {
+			case "json":
 				args = append(args, "--json")
-			} else if mode == "template" {
+			case "template":
 				args = append(args, "--format", "{{range .Params}}{{.Name}}={{.Old}}/{{.New}} {{end}}{{range .Commits}}{{.Message}} {{.Author}}{{end}}")
 			}
 			out, err := executeCmd(t, args...)
@@ -96,9 +97,10 @@ func TestParameterSecurityStatusEveryFormat(t *testing.T) {
 				if !recent {
 					args = append(args, "42")
 				}
-				if mode == "json" {
+				switch mode {
+				case "json":
 					args = append(args, "--json")
-				} else if mode == "template" {
+				case "template":
 					template := "{{range .Actions}}{{range .Parameters}}{{.Name}}={{.Value}};{{printf \"%s\" .RawValue}} {{end}}{{range .Causes}}{{.ShortDescription}}{{end}}{{end}}{{range .ChangeSets}}{{range .Items}}{{.Message}} {{.Author.FullName}}{{end}}{{end}}"
 					if recent {
 						template = "{{range .}}" + template + "{{end}}"

@@ -2049,3 +2049,16 @@ no-symlink policy as login/status, including its backup and replacement.
 
 The no-agent informational note from `stages` appears only in human output;
 valid JSON/templates stay free of that diagnostic.
+
+## Guarded administration and console
+
+`jkit admin DOMAIN ACTION --json` reads one JSON object of strings on stdin.
+Plan a mutation with `--idempotency-key KEY`, inspect the plan, then use
+`--apply HASH` with the same key and input only after approval. Inspect a
+lost response with `jkit admin local receipt --json --idempotency-key KEY`.
+See [administration](administration.md) for the action index and verification limits.
+
+`jkit console JOB BUILD --json` emits newline-delimited JSON. Use `--regex`
+for RE2 matching, `--tail` for a bounded initial sample, `--follow` to
+continue while the build runs, and `--timeout` to set the deadline.
+See [console](admin-console.md).

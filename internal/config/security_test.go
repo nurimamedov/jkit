@@ -64,7 +64,7 @@ func TestCredentialSaveReplacesFileAtomically(t *testing.T) {
 	path := filepath.Join(dir, "config.yml")
 	oldFile, err := os.Open(path)
 	require.NoError(t, err)
-	defer oldFile.Close()
+	defer func() { _ = oldFile.Close() }()
 	oldInfo, err := oldFile.Stat()
 	require.NoError(t, err)
 	cfg.Hosts["https://example.invalid"].Token = "dummy-new-token"

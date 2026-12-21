@@ -155,7 +155,7 @@ func TestWaitAmbiguousStageNamesNoLogFlag(t *testing.T) {
 			http.Error(w, "fixture proxy", 500)
 			return
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		w.WriteHeader(resp.StatusCode)
 		_, _ = io.Copy(w, resp.Body)
 	}))

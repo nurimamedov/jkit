@@ -58,7 +58,7 @@ func runArtifacts(cmd *cobra.Command, args []string) error {
 		if err != nil {
 			return err
 		}
-		defer body.Close()
+		defer func() { _ = body.Close() }()
 		if err := os.MkdirAll(dir, 0700); err != nil {
 			return err
 		}
